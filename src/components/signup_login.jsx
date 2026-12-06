@@ -89,7 +89,6 @@ function SignupLogin({ mode: startMode, onClose, onSubmit }) {
             >
               « Back
             </button>
-            <p className="absolute bottom-0 left-0 m-7 text-2xl font-bold text-white">JELLY-AID</p>
           </div>
 
           {/* Form side */}
@@ -101,7 +100,7 @@ function SignupLogin({ mode: startMode, onClose, onSubmit }) {
             >
               « Back
             </button>
-            <img src="/Pictures/logo.png" alt="JELLY-AID logo" height="80" className="mx-auto mb-3 h-20" />
+            <img src="/Pictures/Jellyfish.png" alt="JELLY-AID logo" height="80" className="mx-auto mb-3 h-20" />
             <h1 className="text-2xl font-bold">
               Welcome to <span className="text-jelly-navy">JELLY-AID</span>!
             </h1>
