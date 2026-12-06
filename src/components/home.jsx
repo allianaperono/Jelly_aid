@@ -574,7 +574,7 @@ function CourseTabs({ tabs, activeTab, onChange, savedCount }) {
 
 // --- CourseCard: one course (props with destructuring) ---
 function CourseCard({ course, bookmarked, onToggleBookmark, onSeeMore }) {
-  const { id, pic, tag, title, text, logo, by } = course
+  const { id, pic, tag, title, text, by } = course
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-lg">
