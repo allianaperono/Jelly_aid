@@ -1,14 +1,15 @@
-import {useState} from "react";
+import { useState } from 'react'
 
 function Navbar({ links, user, currentPage, onNavigate, onLogin, onSignup }) {
-    const [menuOpen, setMenuOpen] = useState(false)
+  // Toggle state: mobile menu open / closed
+  const [menuOpen, setMenuOpen] = useState(false)
 
   const go = (page) => {
     setMenuOpen(false)
     onNavigate(page)
-}
+  }
 
-const authBtn =
+  const authBtn =
     'cursor-pointer rounded-full border border-white px-5 py-1.5 transition hover:bg-white hover:text-jelly-navy'
 
   return (
@@ -93,4 +94,3 @@ const authBtn =
 }
 
 export default Navbar
-
