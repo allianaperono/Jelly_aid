@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
+const BASE = import.meta.env.BASE_URL
 
 const courses = [
   {
     "id": 1,
-    "pic": "/Pictures/Pic1.png",
+    "pic": "Pic1.png",
     "tag": "Learning Path",
     "title": "PamiNOW: Basic Filipino Sign Language (FSL) Lesson",
     "logo": "DAMOR.png",
@@ -19,7 +20,7 @@ const courses = [
   },
   {
     "id": 2,
-    "pic": "/Pictures/Pic2.png",
+    "pic": "Pic2.png",
     "tag": "Advanced Level Course",
     "title": "Diploma in Basics of American Sign Language",
     "logo": "AbleLingo.png",
@@ -35,7 +36,7 @@ const courses = [
   },
   {
     "id": 3,
-    "pic": "/Pictures/Pic3.png",
+    "pic": "Pic3.png",
     "tag": "Beginner Level Course",
     "title": "Deaf Awareness - Tips and Concepts",
     "logo": "Edukators.png",
@@ -51,7 +52,7 @@ const courses = [
   },
   {
     "id": 4,
-    "pic": "/Pictures/Pic4.png",
+    "pic": "Pic4.png",
     "tag": "Intermediate Level Course",
     "title": "American Sign Language - Fundamental Concepts",
     "logo": "MontessoriPro.png",
@@ -67,7 +68,7 @@ const courses = [
   },
   {
     "id": 5,
-    "pic": "/Pictures/Pic5.png",
+    "pic": "Pic5.png",
     "tag": "Course",
     "title": "GG Learns FSL: Emergency Phrases",
     "logo": "GG.png",
@@ -83,7 +84,7 @@ const courses = [
   },
   {
     "id": 6,
-    "pic": "/Pictures/Pic6.png",
+    "pic": "Pic6.png",
     "tag": "Course",
     "title": "GG Learns FSL: Greetings and Basic Communication",
     "logo": "GG.png",
@@ -99,7 +100,7 @@ const courses = [
   },
   {
     "id": 7,
-    "pic": "/Pictures/Pic7.png",
+    "pic": "Pic7.png",
     "tag": "Course",
     "title": "ASL Online Courses",
     "logo": "GU.png",
@@ -115,7 +116,7 @@ const courses = [
   },
   {
     "id": 8,
-    "pic": "/Pictures/Pic8.png",
+    "pic": "Pic8.png",
     "tag": "Course",
     "title": "ASL 1 - Unit 1 Sample",
     "logo": "StartASL.png",
@@ -131,7 +132,7 @@ const courses = [
   },
   {
     "id": 9,
-    "pic": "/Pictures/Pic9.png",
+    "pic": "Pic9.png",
     "tag": "Learning Path",
     "title": "American Deaf Culture",
     "logo": "coursera logo.png",
@@ -147,7 +148,7 @@ const courses = [
   },
   {
     "id": 10,
-    "pic": "/Pictures/Pic10.png",
+    "pic": "Pic10.png",
     "tag": "Course",
     "title": "Filipino Sign Language (Range of Emotions and Adjectives)",
     "logo": "Hana Mac.png",
@@ -163,7 +164,7 @@ const courses = [
   },
   {
     "id": 11,
-    "pic": "/Pictures/Pic11.png",
+    "pic": "Pic11.png",
     "tag": "Course",
     "title": "FSL | 5 PARAMETERS OF FILIPINO SIGN LANGUAGE",
     "logo": "Easy Sign Language.png",
@@ -179,7 +180,7 @@ const courses = [
   },
   {
     "id": 12,
-    "pic": "/Pictures/Pic12.png",
+    "pic": "Pic12.png",
     "tag": "Course",
     "title": "FILIPINO SIGN LANGUAGE TUTORIAL",
     "logo": "Rai Zason.png",
@@ -607,7 +608,7 @@ function CourseCard({ course, bookmarked, onToggleBookmark, onSeeMore }) {
       <div className="flex items-center justify-between gap-3 px-6 py-4">
         <div className="flex items-center">
           <img
-            src={`/Pictures/${logo}`}
+            src={`${BASE}Pictures/Jellyfish.png`}
             alt={by}
             width="35"
             height="35"
