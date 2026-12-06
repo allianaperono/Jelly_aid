@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
+
+
 const BASE = import.meta.env.BASE_URL
 
+// rendered with .map() + key={course.id} in <Content> (renderCard) and <PeekCarousel>.
 const courses = [
   {
     "id": 1,
@@ -196,6 +199,8 @@ const courses = [
   }
 ]
 
+
+// array of objects. The category tabs are rendered from this with .map() in <CourseTabs>.
 const tabs = [
   {
     "id": "popular",
@@ -241,6 +246,7 @@ const tabs = [
 ]
 
 // Hero carousel slides
+//array of objects. Rendered with .map() + key={slide.id} in <Hero>.
 const heroSlides = [
   {
     "id": 1,
@@ -292,7 +298,8 @@ const heroSlides = [
   }
 ]
 
-
+// Recommended thumbnails on the hero
+// array of objects. Rendered with .map() + key={item.id} in <Recommended>.
 const recommended = [
   {
     "id": 1,
@@ -337,6 +344,7 @@ const computeItemsPerView = () => {
 }
 
 function useItemsPerView() {
+  // useState: how many cards fit on screen (1 / 2 / 3). Updates when the window is resized.
   const [count, setCount] = useState(computeItemsPerView)
 
   useEffect(() => {
@@ -352,9 +360,9 @@ function useItemsPerView() {
 const GAP = 16
 const PEEK = 48
 
-// Course cards carousel with prev/next arrows and a "peeking" next card
 function PeekCarousel({ items, renderItem }) {
   const perView = useItemsPerView()
+  // useState: which card the carousel is on (the ❮ ❯ arrows change it).
   const [index, setIndex] = useState(0)
 
   const maxIndex = Math.max(0, items.length - perView)
@@ -395,6 +403,7 @@ function PeekCarousel({ items, renderItem }) {
             transform: `translateX(calc(${current} * (${itemWidth} + ${GAP}px) * -1))`,
           }}
         >
+          {/* .map(): one slot per course card, with a unique key={item.id} */}
           {items.map((item) => (
             <div key={item.id} className="shrink-0" style={{ width: itemWidth }}>
               {renderItem(item)}
@@ -406,12 +415,12 @@ function PeekCarousel({ items, renderItem }) {
   )
 }
 
-
+// --- Hero: auto-advancing slideshow ---
 const SLIDE_MS = 3000
 
 
 function Hero({ slides, current, onChange, onSeeMore }) {
-  // UseEffect was used
+
   useEffect(() => {
     const timer = setInterval(() => {
       if (!document.hidden) onChange((current + 1) % slides.length)
@@ -421,6 +430,10 @@ function Hero({ slides, current, onChange, onSeeMore }) {
 
   return (
     <section id="home" className="relative h-screen overflow-hidden bg-black">
+      {/*
+         .map() over heroSlides with a unique key={slide.id}.
+        `current` and `onChange` are props from <Home>: LIFTING STATE UP (the slide state lives in the parent).
+      */}
       {slides.map((slide, index) => (
         <div
           key={slide.id}
@@ -428,7 +441,7 @@ function Hero({ slides, current, onChange, onSeeMore }) {
             index === current ? 'opacity-100' : 'pointer-events-none opacity-0'
           }`}
         >
-          <img src={`/Pictures/${slide.pic}`} alt="" className="h-full w-full object-cover" />
+          <img src={`${BASE}Pictures/${slide.pic}`} alt="" className="h-full w-full object-cover" />
           <div className="absolute inset-0 bg-black/50" />
           <div className="absolute inset-0 flex flex-col justify-center px-6 text-white lg:pl-24">
             <div className="w-full lg:w-1/2">
@@ -454,7 +467,6 @@ function Hero({ slides, current, onChange, onSeeMore }) {
 const REC_GAP = 16
 const REC_PEEK = 48
 const REC_PER_VIEW = 2
-
 
 function Recommended({ items, activeSlide, onSelect }) {
   const total = items.length
@@ -494,6 +506,7 @@ function Recommended({ items, activeSlide, onSelect }) {
             transform: `translateX(calc(${offset} * (${itemWidth} + ${REC_GAP}px) * -1))`,
           }}
         >
+
           {items.map((item, index) => (
             <button
               key={item.id}
@@ -504,7 +517,7 @@ function Recommended({ items, activeSlide, onSelect }) {
               }`}
               style={{ width: itemWidth }}
             >
-              <img src={`/Pictures/${item.pic}`} alt={item.alt} className="block w-full" />
+              <img src={`${BASE}Pictures/${item.pic}`} alt={item.alt} className="block w-full" />
             </button>
           ))}
         </div>
@@ -514,6 +527,7 @@ function Recommended({ items, activeSlide, onSelect }) {
 }
 
 // --- SearchBar: controlled input ---
+// Controlled input: value lives in App, SearchBar just reports changes.
 function SearchBar({ value, onChange }) {
   return (
     <form onSubmit={(e) => e.preventDefault()} className="w-full">
@@ -524,6 +538,7 @@ function SearchBar({ value, onChange }) {
             <path d="M16 16L21 21" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
           </svg>
         </span>
+
         <input
           type="text"
           name="searchbar"
@@ -543,6 +558,7 @@ function SearchBar({ value, onChange }) {
 function CourseTabs({ tabs, activeTab, onChange, savedCount }) {
   return (
     <ul role="tablist" className="flex gap-1 font-bold">
+
       {tabs.map((tab) => {
         const active = tab.id === activeTab
         return (
@@ -574,13 +590,13 @@ function CourseTabs({ tabs, activeTab, onChange, savedCount }) {
 
 // --- CourseCard: one course (props with destructuring) ---
 function CourseCard({ course, bookmarked, onToggleBookmark, onSeeMore }) {
-  const { id, pic, tag, title, text, by } = course
+  const { id, pic, tag, title, text, logo, by } = course
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-lg">
       <div className="relative p-3">
         <img
-          src={`/Pictures/${pic}`}
+          src={`${BASE}Pictures/${pic}`}
           alt={title}
           className="aspect-video w-full rounded-2xl object-cover"
         />
@@ -608,7 +624,7 @@ function CourseCard({ course, bookmarked, onToggleBookmark, onSeeMore }) {
       <div className="flex items-center justify-between gap-3 px-6 py-4">
         <div className="flex items-center">
           <img
-            src={`${BASE}Pictures/Jellyfish.png`}
+            src={`${BASE}Pictures/${logo}`}
             alt={by}
             width="35"
             height="35"
@@ -631,9 +647,10 @@ function CourseCard({ course, bookmarked, onToggleBookmark, onSeeMore }) {
   )
 }
 
-// --- Content: "Our Courses" section (live search + tabs + bookmarks) ---
 function Content({ user, activeTab, onTabChange, onOpenCourse }) {
+  // useState: LIVE SEARCH text. Typing in <SearchBar> updates it and the course list filters instantly.
   const [query, setQuery] = useState('')
+  // useState: LIKE / BOOKMARK TOGGLE. Holds the ids of saved courses (the heart on each card).
   const [bookmarks, setBookmarks] = useState([])
 
   const toggleBookmark = (id) =>
@@ -643,6 +660,7 @@ function Content({ user, activeTab, onTabChange, onOpenCourse }) {
   let visibleCourses
   if (searching) {
     const q = query.trim().toLowerCase()
+    //  LIVE SEARCH / FILTER: keep only courses whose title, publisher, tag or text match what was typed.
     visibleCourses = courses.filter((c) =>
       [c.title, c.by, c.tag, c.text].some((field) => field.toLowerCase().includes(q)),
     )
@@ -650,6 +668,7 @@ function Content({ user, activeTab, onTabChange, onOpenCourse }) {
     visibleCourses = courses.filter((c) => bookmarks.includes(c.id))
   } else {
     const ids = tabs.find((t) => t.id === activeTab).courseIds
+    //  CATEGORY TAB FILTER: show only the courses that belong to the active tab (Popular / ASL / FSL).
     visibleCourses = ids.map((id) => courses.find((c) => c.id === id))
   }
 
@@ -676,7 +695,7 @@ function Content({ user, activeTab, onTabChange, onOpenCourse }) {
           <div className="w-full flex-1">
             <SearchBar value={query} onChange={setQuery} />
           </div>
-          <img src="/Pictures/Jellyfish.png" alt="" height="90" className="hidden h-[90px] md:block" />
+          <img src={`${BASE}Pictures/Jellyfish.png`} alt="" height="90" className="hidden h-[90px] md:block" />
         </div>
 
         <h2 className="mb-5 text-xl font-bold">Our Courses</h2>
@@ -691,6 +710,7 @@ function Content({ user, activeTab, onTabChange, onOpenCourse }) {
               <p className="py-10 text-center text-slate-600">No courses match your search.</p>
             ) : (
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {/*  .map(): renders the filtered course list; renderCard gives every <CourseCard> a unique key={course.id} */}
                 {visibleCourses.map(renderCard)}
               </div>
             )}
@@ -722,7 +742,9 @@ function Content({ user, activeTab, onTabChange, onOpenCourse }) {
 // ===== HOME PAGE =====
 function Home({ user, onOpenCourse }) {
   // lifted state: Hero and Recommended share the current slide
+
   const [slide, setSlide] = useState(0)
+  // LIFTING STATE UP: `activeTab` lives in <Home>. <CourseTabs> changes it and <Content> reads it.
   const [activeTab, setActiveTab] = useState('popular')
 
   // the hero's SEE MORE only knows the course id, so look the course up
