@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react'
 const BASE = import.meta.env.BASE_URL
 
 // rendered with .map() + key={course.id} in <Content> (renderCard) and <PeekCarousel>.
-const courses = [
+// eslint-disable-next-line react-refresh/only-export-components
+export const courses = [
   {
     "id": 1,
     "pic": "Pic1.png",

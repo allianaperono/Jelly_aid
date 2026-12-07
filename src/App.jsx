@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import Navbar from './components/navbar.jsx'
-import Home from './components/home.jsx'
+import Home, { courses } from './components/home.jsx'
 import Course from './components/course.jsx'
 import Challenge from './components/challenge.jsx'
 import Camera from './components/camera.jsx'
@@ -33,12 +33,11 @@ const saveAccounts = (accounts) => {
   }
 }
 
-
 async function hashPassword(username, password) {
   const text = `${username.toLowerCase()}:${password}`
   if (!window.crypto || !crypto.subtle) return text
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
-  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('')
+  return [...new Uint8Array(buf)].map((b) => Number(b).toString(16).padStart(2, '0')).join('')
 }
 
 const getCurrentUser = () => {
@@ -47,7 +46,6 @@ const getCurrentUser = () => {
 }
 
 const logout = () => localStorage.removeItem(CURRENT_KEY)
-
 
 async function signup({ fullName, username, email, password }) {
   const accounts = getAccounts()
@@ -147,6 +145,9 @@ function App() {
     goTo('course')
   }
 
+  // This is for the "Profile: recents"
+  const openCourseById = (id) => openCourse(courses.find((c) => c.id === id))
+
   const handleNavigate = (target) => {
     const link = navLinks.find((l) => l.page === target)
     const needsLogin = link?.protected || target === 'profile'
@@ -197,7 +198,12 @@ function App() {
       {page === 'challenge' && user && <Challenge user={user} />}
       {page === 'camera' && user && <Camera />}
       {page === 'profile' && user && (
-        <Profile user={user} onUpdateUser={handleUpdateUser} onLogout={handleLogout} />
+        <Profile
+          user={user}
+          onUpdateUser={handleUpdateUser}
+          onLogout={handleLogout}
+          onOpenCourse={openCourseById}
+        />
       )}
 
       {authMode && (
