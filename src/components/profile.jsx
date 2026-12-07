@@ -1,9 +1,12 @@
+
 const BASE = import.meta.env.BASE_URL
+
 const DEFAULT_AVATAR =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23AEBEE8'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%23fff'/%3E%3Cpath d='M10 58c2-14 12-20 22-20s20 6 22 20z' fill='%23fff'/%3E%3C/svg%3E"
 
 const stats = { following: 20, followers: 20, streak: 103, xp: 27903, league: 'Gold', top3: 1 }
 
+// array of objects, rendered with .map() in the Overview card.
 const overview = [
   { icon: '🔥', value: stats.streak, label: 'Day streak' },
   { icon: '⚡', value: stats.xp, label: 'Total XP' },
@@ -11,6 +14,7 @@ const overview = [
   { icon: '🏆', value: stats.top3, label: 'Top 3 finishes' },
 ]
 
+// array of objects, rendered with .map() in the Recents card.
 const recents = [
   { id: 1, pic: 'Pic1.png', tag: 'Learning Path', title: 'Basic FSL Series', pct: 40, left: '18m left' },
   { id: 2, pic: 'Pic2.png', tag: 'Advanced Level Course', title: 'Diploma in Basics of ASL', pct: 25, left: '2h 15m left' },
@@ -18,7 +22,7 @@ const recents = [
   { id: 8, pic: 'Pic8.png', tag: 'Course', title: 'ASL 1 - Unit 1 Sample', pct: 90, left: '1m left' },
 ]
 
-function Profile({ user, onUpdateUser, onLogout }) {
+function Profile({ user, onUpdateUser, onLogout, onOpenCourse }) {
   const handlePhoto = (e) => {
     const file = e.target.files[0]
     if (!file) return
@@ -86,6 +90,7 @@ function Profile({ user, onUpdateUser, onLogout }) {
           <div className={card}>
             <h2 className="mb-3 text-lg font-semibold">Overview</h2>
             <div className="grid grid-cols-2 gap-3">
+              {/*  .map() with unique key={item.label} */}
               {overview.map((item) => (
                 <div
                   key={item.label}
@@ -128,12 +133,25 @@ function Profile({ user, onUpdateUser, onLogout }) {
           <div className={card}>
             <h2 className="mb-3 text-lg font-semibold">Recents</h2>
             <div className="grid gap-4 sm:grid-cols-2">
+              {/* .map() with unique key={r.id} */}
               {recents.map((r) => (
-                <div key={r.id} className="relative overflow-hidden rounded-2xl text-white">
+                <div
+                  key={r.id}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => onOpenCourse(r.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      onOpenCourse(r.id)
+                    }
+                  }}
+                  className="relative cursor-pointer overflow-hidden rounded-2xl text-white transition hover:shadow-lg hover:brightness-110"
+                >
                   <img
-                    src={`${BASE}Pictures/${base.pic}`}
+                    src={`${BASE}Pictures/${r.pic}`}
                     alt={r.title}
-                    className="block aspect- 16/10 w-full object-cover"
+                    className="block aspect-16/10 w-full object-cover"
                   />
                   <div className="absolute bottom-0 left-0 w-full bg-jelly-navy px-3 py-2">
                     <div className="text-sm">{r.tag}</div>
