@@ -79,7 +79,7 @@ function SignupLogin({ mode: startMode, onClose, onSubmit }) {
           {/* Picture side (hidden on phones) */}
           <div className="relative hidden bg-jelly-navy md:block">
             <img
-              src={`${BASE}Pictures/jellyfish.png`}
+              src={`${BASE}Pictures/jellyfish.jpg`}
               alt="JellyFish"
               className="absolute inset-0 h-full w-full object-cover"
             />
