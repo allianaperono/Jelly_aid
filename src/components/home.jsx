@@ -628,7 +628,7 @@ function CourseCard({ course, bookmarked, onToggleBookmark, onSeeMore }) {
             alt={by}
             width="35"
             height="35"
-            className="mr-3 h-[35px] w-[35px] rounded-full border-2 border-white object-cover shadow-sm"
+            className="mr-3 h-8.75 w-8.75 rounded-full border-2 border-white object-cover shadow-sm"
           />
           <div className="leading-tight">
             <div className="text-sm font-semibold">{by}</div>
@@ -695,7 +695,7 @@ function Content({ user, activeTab, onTabChange, onOpenCourse }) {
           <div className="w-full flex-1">
             <SearchBar value={query} onChange={setQuery} />
           </div>
-          <img src={`${BASE}Pictures/Jellyfish.png`} alt="" height="90" className="hidden h-[90px] md:block" />
+          <img src={`${BASE}Pictures/Jellyfish.png`} alt="" height="90" className="hidden h-22.5 md:block" />
         </div>
 
         <h2 className="mb-5 text-xl font-bold">Our Courses</h2>

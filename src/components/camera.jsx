@@ -13,7 +13,7 @@ function Camera() {
         <h1 className="mb-3 text-xl font-bold">Sign Language Camera</h1>
 
         {failed ? (
-          <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-4 rounded-3xl border border-slate-800 bg-black p-6 text-center">
+          <div className="flex aspect-4/3 w-full flex-col items-center justify-center gap-4 rounded-3xl border border-slate-800 bg-black p-6 text-center">
             <p role="alert" className="font-semibold text-red-400">
               Could not reach the camera. Make sure the Python server (cam.py) is running on{' '}
               {STREAM_URL}.
@@ -35,7 +35,7 @@ function Camera() {
             src={STREAM_URL}
             alt="Live camera with sign language detection"
             onError={() => setFailed(true)}
-            className="block aspect-[4/3] w-full rounded-3xl border border-slate-800 bg-black object-cover"
+            className="block aspect- 4/3 w-full rounded-3xl border border-slate-800 bg-black object-cover"
           />
         )}
       </div>

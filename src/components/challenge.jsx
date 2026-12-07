@@ -1,4 +1,5 @@
 import { useState } from 'react'
+const BASE = import.meta.env.BASE_URL
 
 // Each question: [question, correctAnswer, ...wrongAnswers]
 const questions = {
@@ -270,7 +271,7 @@ function Challenge({ user }) {
       try {
         localStorage.setItem(progressKey, nextLevel)
       } catch {
-        /* ignore */
+       /* ignore */
       }
     }
     setPhase('result')
@@ -296,16 +297,16 @@ function Challenge({ user }) {
   const modalWrap = 'fixed inset-0 z-50 flex items-center justify-center bg-[rgba(15,23,55,0.55)] p-4'
 
   return (
-    <section className="relative h-screen min-h-[460px] overflow-hidden bg-[#d6dff3]">
+    <section className="relative h-screen min-h-115 overflow-hidden bg-[#d6dff3]">
       <img
-        src="/Pictures/bg2.png"
+        src={`${BASE}Pictures/bg2.png`}
         alt=""
         className="absolute inset-0 h-full w-full object-cover"
       />
 
       {/* LEVEL MAP */}
       {phase === 'map' && (
-        <div className="absolute inset-x-0 bottom-0 top-[70px]">
+        <div className="absolute inset-x-0 bottom-0 top-17.5">
           {levelPositions.map(({ level: n, top, left }) => (
             <button
               key={n}
@@ -324,7 +325,7 @@ function Challenge({ user }) {
 
       {/* QUIZ + RESULT */}
       {phase !== 'map' && (
-        <div className="absolute inset-0 overflow-y-auto pt-[70px]">
+        <div className="absolute inset-0 overflow-y-auto pt-17.5">
           <div className="flex items-center gap-4 p-5">
             <button
               type="button"
@@ -343,7 +344,7 @@ function Challenge({ user }) {
           </div>
 
           {phase === 'quiz' && qs[idx] && (
-            <div className="mx-auto mt-5 w-[92%] max-w-[640px] rounded-2xl bg-white p-7 shadow-lg">
+            <div className="mx-auto mt-5 w-[92%] max-w-160 rounded-2xl bg-white p-7 shadow-lg">
               <h2 className="text-xl font-bold">{qs[idx].q}</h2>
               <p className="mb-4 text-slate-500">Choose the correct answer</p>
               <div className="grid gap-3">
@@ -376,13 +377,13 @@ function Challenge({ user }) {
           )}
 
           {phase === 'result' && (
-            <div className="mx-auto mt-7 w-[92%] max-w-[480px] rounded-2xl bg-white p-7 text-center shadow-lg">
+            <div className="mx-auto mt-7 w-[92%] max-w-120 rounded-2xl bg-white p-7 text-center shadow-lg">
               <h2 className="mb-5 text-3xl font-bold">Quiz Result</h2>
               <div
-                className="mx-auto flex h-[140px] w-[140px] items-center justify-center rounded-full"
+                className="mx-auto flex h-35 w-35 items-center justify-center rounded-full"
                 style={{ background: `conic-gradient(#6b7bb5 ${pct * 3.6}deg, #dee2e6 0deg)` }}
               >
-                <span className="flex h-[110px] w-[110px] items-center justify-center rounded-full bg-white text-3xl font-bold">
+                <span className="flex h-27.5 w-27.5 items-center justify-center rounded-full bg-white text-3xl font-bold">
                   {pct}%
                 </span>
               </div>
@@ -420,7 +421,7 @@ function Challenge({ user }) {
       {/* POPUPS */}
       {popup === 'guide' && (
         <div className={`${modalWrap} backdrop-blur-sm`}>
-          <div role="dialog" aria-modal="true" className="w-full max-w-[668px] rounded-xl bg-white p-6 shadow-2xl">
+          <div role="dialog" aria-modal="true" className="w-full max-w-167 rounded-xl bg-white p-6 shadow-2xl">
             <h2 className="mb-4 text-3xl font-bold text-[#17146e]">Quiz Guide</h2>
             <p className="mb-1">1. Choose the best answer to the question.</p>
             <p className="mb-1">2. Achieve 80% or more to unlock the next level!</p>
@@ -452,7 +453,7 @@ function Challenge({ user }) {
             role="dialog"
             aria-modal="true"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[420px] rounded-xl bg-white p-7 text-center shadow-2xl"
+            className="w-full max-w-105 rounded-xl bg-white p-7 text-center shadow-2xl"
           >
             <p className="text-xl font-semibold">
               {popup === 'special' ? (

@@ -1,3 +1,4 @@
+const BASE = import.meta.env.BASE_URL
 const DEFAULT_AVATAR =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23AEBEE8'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%23fff'/%3E%3Cpath d='M10 58c2-14 12-20 22-20s20 6 22 20z' fill='%23fff'/%3E%3C/svg%3E"
 
@@ -56,7 +57,7 @@ function Profile({ user, onUpdateUser, onLogout }) {
                 alt="Profile picture"
                 width="120"
                 height="120"
-                className="absolute left-1/2 top-full h-[120px] w-[120px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-slate-900 bg-white object-cover"
+                className="absolute left-1/2 top-full h-30 w-30 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-slate-900 bg-white object-cover"
               />
             </div>
             <div className="pt-2 text-center">
@@ -130,9 +131,9 @@ function Profile({ user, onUpdateUser, onLogout }) {
               {recents.map((r) => (
                 <div key={r.id} className="relative overflow-hidden rounded-2xl text-white">
                   <img
-                    src={`/Pictures/${r.pic}`}
+                    src={`${BASE}Pictures/${base.pic}`}
                     alt={r.title}
-                    className="block aspect-[16/10] w-full object-cover"
+                    className="block aspect- 16/10 w-full object-cover"
                   />
                   <div className="absolute bottom-0 left-0 w-full bg-jelly-navy px-3 py-2">
                     <div className="text-sm">{r.tag}</div>

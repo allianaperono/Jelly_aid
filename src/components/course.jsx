@@ -66,7 +66,7 @@ function Course({ course, user, onRequireLogin }) {
                     alt={detail.by}
                     width="70"
                     height="70"
-                    className="mr-5 h-[70px] w-[70px] rounded-full border-2 border-white object-cover shadow-sm"
+                    className="mr-5 h-17.5 w-17.5 rounded-full border-2 border-white object-cover shadow-sm"
                   />
                   <span className="text-xl font-semibold">{detail.by}</span>
                 </div>

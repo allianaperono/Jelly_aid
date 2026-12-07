@@ -20,7 +20,7 @@ function Navbar({ links, user, currentPage, onNavigate, onLogin, onSignup }) {
           onClick={() => go('home')}
           className="flex cursor-pointer items-center text-2xl font-semibold"
         >
-          <img src="/Pictures/Jellyfish.png" alt="" height="50" className="mr-3 h-[50px]" />
+          <img src="/Pictures/Jellyfish.png" alt="" height="203" className="mr-3 h-12.5" />
           JELLY-AID
         </button>
 
@@ -60,7 +60,7 @@ function Navbar({ links, user, currentPage, onNavigate, onLogin, onSignup }) {
                 type="button"
                 onClick={() => go('profile')}
                 aria-label="Open your profile"
-                className="flex h-[45px] w-[45px] cursor-pointer items-center justify-center overflow-hidden rounded-full border-2 border-white bg-jelly-light font-bold text-jelly-navy"
+                className="flex h-11.25 w-11.25 cursor-pointer items-center justify-center overflow-hidden rounded-full border-2 border-white bg-jelly-light font-bold text-jelly-navy"
               >
                 {user.photo ? (
                   <img src={user.photo} alt="Profile" className="h-full w-full object-cover" />
