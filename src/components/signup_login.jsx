@@ -1,6 +1,8 @@
 import { useState } from 'react'
 
+
 const BASE = import.meta.env.BASE_URL
+
 const emptyForm = { fullName: '', username: '', email: '', password: '', confirmPassword: '' }
 const PASSWORD_RULE = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$/
 
@@ -11,9 +13,12 @@ const inputClass = (hasError) =>
 
 function SignupLogin({ mode: startMode, onClose, onSubmit }) {
   const [mode, setMode] = useState(startMode) // 'login' | 'signup'
+  // CONTROLLED FORM: every input gets value={form.xxx} and onChange={handleChange}, so React state is the single source of truth.
   const [form, setForm] = useState(emptyForm)
+  // VALIDATION: error messages for each field live here and are shown under the input.
   const [errors, setErrors] = useState({})
   const [formError, setFormError] = useState('')
+  // useState TOGGLE: Show / Hide password button.
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirm, setShowConfirm] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -36,6 +41,7 @@ function SignupLogin({ mode: startMode, onClose, onSubmit }) {
     setFormError('')
   }
 
+  // BASIC VALIDATION: required fields, email format, password rule, passwords must match.
   const validate = () => {
     const next = {}
     if (isSignup && !form.fullName.trim()) next.fullName = 'Full name is required.'
@@ -73,9 +79,17 @@ function SignupLogin({ mode: startMode, onClose, onSubmit }) {
     'cursor-pointer rounded-r-full border border-l-0 border-slate-500 bg-white px-4 text-slate-600 hover:bg-slate-100'
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center overflow-y-auto bg-[#dfe7fb]">
-      <div className="mx-auto w-full max-w-5xl px-4 py-7">
-        <div className="grid overflow-hidden rounded-2xl bg-white shadow-xl md:grid-cols-2">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#dfe7fb]">
+      <button
+        type="button"
+        onClick={onClose}
+        className="fixed left-4 top-4 z-10 cursor-pointer rounded-full bg-jelly-navy px-4 py-1.5 text-sm font-bold text-white shadow-lg transition hover:bg-blue-700"
+      >
+        « Back
+      </button>
+
+      <div className="mx-auto flex min-h-full w-full max-w-5xl items-center px-4 py-16">
+        <div className="grid w-full overflow-hidden rounded-2xl bg-white shadow-xl md:grid-cols-2">
           {/* Picture side (hidden on phones) */}
           <div className="relative hidden bg-jelly-navy md:block">
             <img
@@ -83,35 +97,21 @@ function SignupLogin({ mode: startMode, onClose, onSubmit }) {
               alt="JellyFish"
               className="absolute inset-0 h-full w-full object-cover"
             />
-            <button
-              type="button"
-              onClick={onClose}
-              className="absolute left-0 top-0 m-7 cursor-pointer text-lg font-bold text-white"
-            >
-              « Back
-            </button>
           </div>
 
           {/* Form side */}
-          <div className="p-7 text-center lg:p-12">
-            <button
-              type="button"
-              onClick={onClose}
-              className="float-left cursor-pointer font-bold md:hidden"
-            >
-              « Back
-            </button>
-            <img src={`${BASE}Pictures/Jellyfish.png`} alt="JELLY-AID logo" height="80" className="mx-auto mb-3 h-20" />
+          <div className="p-6 text-center lg:p-8">
+            <img src={`${BASE}Pictures/Jellyfish.png`} alt="JELLY-AID logo" height="80" className="mx-auto mb-2 h-14" />
             <h1 className="text-2xl font-bold">
               Welcome to <span className="text-jelly-navy">JELLY-AID</span>!
             </h1>
-            <p className="mb-7 text-sm">
+            <p className="mb-5 text-sm">
               <span className="font-semibold underline">{isSignup ? 'Register' : 'Log in'}</span> and
               learn because a person who use sign language has a unique perspective on the world, a
               perspective we should all seek to understand.
             </p>
 
-            <form onSubmit={handleSubmit} noValidate className="space-y-5 text-left">
+            <form onSubmit={handleSubmit} noValidate className="space-y-4 text-left">
               {isSignup && (
                 <div>
                   <label htmlFor="fullName" className={label}>
