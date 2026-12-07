@@ -1,5 +1,7 @@
 
-// guests must log in to start a course.
+const BASE = import.meta.env.BASE_URL
+
+
 function Course({ course, user, onRequireLogin }) {
   const base = course
   const detail = course.detail
@@ -21,7 +23,7 @@ function Course({ course, user, onRequireLogin }) {
       {/* Hero */}
       <div className="relative">
         <img
-          src={`/Pictures/${base.pic}`}
+          src={`${BASE}Pictures/${base.pic}`}
           alt={detail.title}
           className="block h-[55vh] w-full object-cover"
         />
@@ -60,7 +62,7 @@ function Course({ course, user, onRequireLogin }) {
                 <h2 className="mb-5 text-xl font-bold text-jelly-navy">Course Publisher</h2>
                 <div className="flex items-center">
                   <img
-                    src={`/Pictures/${base.logo}`}
+                    src={`${BASE}Pictures/${base.logo}`}
                     alt={detail.by}
                     width="70"
                     height="70"
@@ -75,7 +77,7 @@ function Course({ course, user, onRequireLogin }) {
                   onClick={(e) => e.preventDefault()}
                   className="flex items-center gap-5 font-semibold"
                 >
-                  <img src="/Pictures/Certificate.png" alt="" height="40" className="h-10" />
+                  <img src={`${BASE}Pictures/Certificate.png`} alt="" height="40" className="h-10" />
                   Certificates |
                 </a>
               </div>
@@ -97,7 +99,7 @@ function Course({ course, user, onRequireLogin }) {
               onClick={(e) => e.preventDefault()}
               className="flex items-center justify-center gap-5 font-semibold"
             >
-              <img src="/Pictures/Folder.png" alt="" height="40" className="h-10" />
+              <img src={`${BASE}Pictures/Folder.png`} alt="" height="40" className="h-10" />
               Exercise Files |
             </a>
           </div>
