@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+const BASE = import.meta.env.BASE_URL
 const emptyForm = { fullName: '', username: '', email: '', password: '', confirmPassword: '' }
 const PASSWORD_RULE = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$/
 
@@ -78,8 +79,8 @@ function SignupLogin({ mode: startMode, onClose, onSubmit }) {
           {/* Picture side (hidden on phones) */}
           <div className="relative hidden bg-jelly-navy md:block">
             <img
-              src="/Pictures/jellyfish.jpg"
-              alt=""
+              src={`${BASE}Pictures/jellyfish.png`}
+              alt="JellyFish"
               className="absolute inset-0 h-full w-full object-cover"
             />
             <button
@@ -100,7 +101,7 @@ function SignupLogin({ mode: startMode, onClose, onSubmit }) {
             >
               « Back
             </button>
-            <img src="/Pictures/Jellyfish.png" alt="JELLY-AID logo" height="80" className="mx-auto mb-3 h-20" />
+            <img src={`${BASE}Pictures/Jellyfish.png`} alt="JELLY-AID logo" height="80" className="mx-auto mb-3 h-20" />
             <h1 className="text-2xl font-bold">
               Welcome to <span className="text-jelly-navy">JELLY-AID</span>!
             </h1>
